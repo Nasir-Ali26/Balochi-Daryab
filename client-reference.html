@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="bal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بلوچی دریاب - لغات و عروضی انجن</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif;
+}
+.header { background-color: #3e3835; color: white; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 18px; font-weight: bold; color: #d4af37; display: flex; align-items: center; gap: 10px; }
+.menu-btn { background: transparent; border: 1px solid #777; color: white; font-size: 16px; padding: 2px 8px; border-radius: 4px; cursor: pointer; }
+.container { max-width: 480px; margin: 15px auto; padding: 0 10px; }
+.card { background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; cursor: pointer; border: 1px solid #ddd; overflow: hidden; position: relative; }
+.card-header { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; gap: 8px; }
+.card-header h3 { margin: 0; font-size: 16px; color: #0088cc; font-weight: bold; }
+.card-body { padding: 10px 12px; font-size: 13px; color: #444; line-height: 2; }
+
+#taqti-section, #pajar-section, #labz-balad-section, #bahr-list-section {
+    display: none;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+textarea {
+    width: 100%;
+    height: 90px;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    margin-bottom: 10px;
+    resize: vertical;
+}
+input[type="text"], input[type="password"] {
+    width: 100%;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+.btn-submit {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    font-family: inherit;
+}
+.btn-back {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-family: inherit;
+}
+
+.admin-badge {
+    background: #d4af37;
+    color: #000;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* یوزر موڑ ءَ ایڈمین ءِ چیزانی چیر کنگ */
+.admin-only-btn { display: none !important; }
+body.admin-mode .admin-only-btn { display: block !important; }
+body.admin-mode .del-card-btn { display: inline-block !important; }
+
+.notice-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-right: 4px solid #ffb300;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    text-align: center;
+}
+.notice-box p { margin: 0; color: #5d4037; font-size: 15px; line-height: 2; font-weight: bold; }
+
+.del-card-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 10;
+    display: none;
+}
+
+.editable-text { border-bottom: 1px dashed transparent; transition: 0.2s; }
+body.admin-mode .editable-text,
+body.admin-mode .taqti-editable-cell,
+body.admin-mode button:not(.menu-btn):not(.del-card-btn),
+body.admin-mode input[type="text"],
+body.admin-mode textarea,
+body.admin-mode h3,
+body.admin-mode h4,
+body.admin-mode p,
+body.admin-mode label,
+body.admin-mode span:not(#auth-badge) {
+    outline: 1px dashed #ff9800 !important;
+    cursor: pointer !important;
+}
+
+.taqti-editable-cell { transition: background-color 0.15s ease; }
+body.admin-mode .taqti-editable-cell:hover { background-color: #fff8e1 !important; }
+
+.inline-editing-active {
+    background-color: #fffde7 !important;
+    outline: 2px solid #28a745 !important;
+    cursor: text !important;
+    min-width: 24px;
+}
+
+.inline-color-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 6px 12px;
+    border-radius: 25px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 10001;
+    font-size: 12px;
+}
+body.admin-mode .admin-bar { outline: 1px dashed #ff9800; cursor: pointer; }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 10002;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+.modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.color-picker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.toast-msg {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 10005;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+</style>
+</head>
+<body id="app-body">
+
+<div id="toast-notification" class="toast-msg"></div>
+
+<!-- براہِ راست ان لائن رنگ مٹ کنگ ءِ پٹی -->
+<div id="inline-color-toolbar" class="inline-color-bar" onmousedown="event.preventDefault()">
+    <span>رنگ:</span>
+    <label style="display:flex; align-items:center; gap:3px; cursor:pointer;">پس منظر <input type="color" id="inline-bg-picker" oninput="applyInlineColors()"></label>
+    <label style="display:flex; align-items:center; gap:3px; cursor:pointer;">لبز <input type="color" id="inline-fg-picker" oninput="applyInlineColors()"></label>
+    <button type="button" onclick="setTransparentBg()" style="background:#eee; border:1px solid #ccc; padding:2px 6px; border-radius:4px; font-size:11px; cursor:pointer;">شفاف</button>
+    <button type="button" onclick="finishInlineEditing()" style="background:#28a745; color:#fff; border:none; padding:3px 9px; border-radius:4px; font-size:11px; cursor:pointer;">✓ محفوظ</button>
+</div>
+
+<!-- ہیڈر بار -->
+<div class="header admin-bar" data-style-key="header_bar" onclick="handleBarClick(event, this)">
+    <button type="button" class="menu-btn" onclick="event.stopPropagation(); showHome()">☰</button>
+    <div class="logo">
+        <span class="editable-text" data-key="site_logo_title" onclick="handleEditableClick(event, this)">بلوچی دریاب</span>
+        <span id="auth-badge" class="admin-badge" onclick="toggleAdminBox(event)">یوزر موڑ</span>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ایڈمن لاگ ان باکس -->
+<div class="admin-login-box" id="adminBoxContainer" style="display:none; background:#fff3cd; border:1px solid #ffeeba; padding:10px; border-radius:5px; margin-bottom:12px; gap:8px; align-items:center;">
+    <input type="password" id="inlineAdminPwd" placeholder="ایڈمن پاس ورڈ مان کن" style="margin-bottom:0; flex: 1;">
+    <button type="button" class="btn-submit" style="width: auto; padding: 8px 12px; font-size: 13px; background-color: #ff9800; color: #fff;" onclick="verifyInlineAdmin()">لاگ ان</button>
+</div>
+
+<!-- ایڈمن موڑ ءَ نوکیں کارڈ جوڑ کنگ ءِ پینل -->
+<div id="admin-add-section-panel" class="admin-only-btn admin-bar" data-style-key="admin_panel" onclick="handleBarClick(event, this)" style="background:#fffbe6; border:1px solid #ffe58f; padding:10px; border-radius:5px; margin-bottom:15px;">
+    <h4 class="editable-text" data-key="admin_panel_title" onclick="handleEditableClick(event, this)" style="margin:0 0 8px 0; color:#856404; font-size:14px;">➕ نوکیں کارڈ جوڑ کن</h4>
+    <input type="text" id="new-card-title" data-ph-key="ph_new_card_title" onclick="handlePlaceholderEdit(event, this)" placeholder="کارڈ عنوان" style="margin-bottom:6px;">
+    <input type="text" id="new-card-desc" data-ph-key="ph_new_card_desc" onclick="handlePlaceholderEdit(event, this)" placeholder="کارڈ تفصیل..." style="margin-bottom:6px;">
+    <button type="button" class="btn-submit editable-text" data-key="btn_add_card" onclick="handleButtonEdit(event, this, addNewHomeCard)" style="background-color:#fa8c16; color:#ffffff; padding:8px;">کارڈ لسٹ ءَ مان کن</button>
+</div>
+
+<!-- تقطیع ءُ وزن سیکشن -->
+<div id="taqti-section">
+    <h3 id="form-title" class="editable-text" data-key="taqti_title" onclick="handleEditableClick(event, this)" style="color: #0088cc; margin-top: 0;">شئیرانی تقطیع</h3>
+    <p id="form-desc" class="editable-text" data-key="taqti_desc" onclick="handleEditableClick(event, this)" style="font-size: 13px;">وتی سرجمیں شئیر ءَ اد ءَ نبشتہ کن:</p>
+    <textarea id="poetry" data-ph-key="ph_poetry" onclick="handlePlaceholderEdit(event, this)" placeholder="اد ءَ نبشتہ کن..."></textarea>
+    <button type="button" id="btn-weight-check-action" class="btn-submit editable-text" data-key="btn_weight_check" onclick="handleButtonEdit(event, this, check)" style="background-color:#28a745; color:#ffffff;">وزن ئے کن</button>
+    <div id="result" style="display:none; margin-top:10px;"></div>
+    <button type="button" class="btn-back editable-text" data-key="btn_back_1" onclick="handleButtonEdit(event, this, showHome)" style="background-color:#6c757d; color:#ffffff;">← پشتر</button>
+</div>
+
+<!-- سنگ ءُ دریاب ءِ پجار سیکشن -->
+<div id="pajar-section">
+    <h3 class="editable-text" data-key="pajar_heading" onclick="handleEditableClick(event, this)" style="color: #0088cc; margin-top: 0;">سنگ ءُ دریاب ءِ پجار</h3>
+    <div class="notice-box admin-bar" data-style-key="pajar_notice_box" onclick="handleBarClick(event, this)">
+        <p class="editable-text" data-key="pajar_notice" onclick="handleEditableClick(event, this)" style="color:#5d4037;">تنیگہ کار سرجم نہ انت ھر وھد ءَ سرجم بیت گڑا ھمد ءَ وانگ ءَ دست کپیت</p>
+    </div>
+    <button type="button" class="btn-back editable-text" data-key="btn_back_2" onclick="handleButtonEdit(event, this, showHome)" style="background-color:#6c757d; color:#ffffff;">← پشتر</button>
+</div>
+
+<!-- دریابانی لڑ سیکشن -->
+<div id="bahr-list-section">
+    <h3 class="editable-text" data-key="bahr_list_heading" onclick="handleEditableClick(event, this)" style="color: #0088cc; margin-top: 0;">📚 دریابانی لڑ</h3>
+    <p class="editable-text" data-key="bahr_list_sub" onclick="handleEditableClick(event, this)" style="font-size:13px; color:#555;">بلوچی عروض ءِ بنکی دریاب ءُ آوانی توارانی ارکان:</p>
+    
+    <!-- ایڈمن موڑ ءَ نوکیں دریاب مان کنگ ءِ فارم -->
+    <div id="admin-add-bahr-box" class="admin-only-btn" style="background:#fffbe6; border:1px solid #ffe58f; padding:10px; border-radius:6px; margin-bottom:12px;">
+        <h4 class="editable-text" data-key="add_bahr_heading" onclick="handleEditableClick(event, this)" style="margin:0 0 8px 0; color:#856404; font-size:14px;">➕ نوکیں دریاب (بحر) جوڑ کن</h4>
+        <input type="text" id="new-bahr-name" data-ph-key="ph_bahr_name" onclick="handlePlaceholderEdit(event, this)" placeholder="دریاب ءِ نام (مثلاً: ھزج مثمن سالم)" style="margin-bottom:6px;">
+        <input type="text" id="new-bahr-arkan" data-ph-key="ph_bahr_arkan" onclick="handlePlaceholderEdit(event, this)" placeholder="ارکان (مثلاً: مفاعیلن مفاعیلن یا لڑیلاڑے)" style="margin-bottom:6px;">
+        <input type="text" id="new-bahr-arkan-hija" data-ph-key="ph_bahr_arkan_hija" onclick="handlePlaceholderEdit(event, this)" placeholder="ارکانانی ہجا (مثلاً: فا عِ لا تُن | لَ ڑے لا ڑے)" style="margin-bottom:6px;">
+        <input type="text" id="new-bahr-pattern" data-ph-key="ph_bahr_pattern" onclick="handlePlaceholderEdit(event, this)" placeholder="ہجائے کوتاہ و بلند (= ءُ - راست ءَ چہ چپ)" style="margin-bottom:6px;">
+        <input type="text" id="new-bahr-usool" data-ph-key="ph_bahr_usool" onclick="handlePlaceholderEdit(event, this)" placeholder="سبب ءُ وتد (مثلاً: وتد مجموع + سبب خفیف + سبب خفیف)" style="margin-bottom:6px;">
+        <input type="text" id="new-bahr-example" data-ph-key="ph_bahr_example" onclick="handlePlaceholderEdit(event, this)" placeholder="مثال (شئیر ءِ مصرعہ)" style="margin-bottom:6px;">
+        <button type="button" class="btn-submit editable-text" data-key="btn_add_bahr" style="background-color:#28a745; padding:7px;" onclick="handleButtonEdit(event, this, addNewBahr)">دریاب لسٹ ءَ مان کن</button>
+    </div>
+
+    <!-- دریاب ایڈٹ کنگ ءِ ان لائن باکس (ھمے پیج ءِ تہہ ءَ) -->
+    <div id="edit-bahr-inline-box" style="display:none; background:#fffbe6; border:2px solid #ff9800; padding:12px; border-radius:8px; margin-bottom:12px;">
+        <h4 style="margin:0 0 10px 0; color:#0088cc; font-size:15px;">✏️ دریاب (بحر) ھمد ءَ ایڈٹ کن:</h4>
+        <input type="hidden" id="edit-bahr-index">
+        <label style="font-size:12px; color:#555; display:block;">دریاب ءِ نام:</label>
+        <input type="text" id="edit-bahr-name" style="margin-bottom:6px;">
+        <label style="font-size:12px; color:#555; display:block;">ارکان:</label>
+        <input type="text" id="edit-bahr-arkan" style="margin-bottom:6px;">
+        <label style="font-size:12px; color:#555; display:block;">ارکانانی ہجا:</label>
+        <input type="text" id="edit-bahr-arkan-hija" style="margin-bottom:6px;">
+        <label style="font-size:12px; color:#555; display:block;">ہجائے کوتاہ و بلند (= ءُ -):</label>
+        <input type="text" id="edit-bahr-pattern" style="margin-bottom:6px;">
+        <label style="font-size:12px; color:#555; display:block;">سبب ءُ وتد:</label>
+        <input type="text" id="edit-bahr-usool" style="margin-bottom:6px;">
+        <label style="font-size:12px; color:#555; display:block;">مثال:</label>
+        <input type="text" id="edit-bahr-example" style="margin-bottom:10px;">
+        <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-submit" style="padding:7px;" onclick="saveEditedBahr()">محفوظ کن</button>
+            <button type="button" class="btn-back" style="margin-top:0; padding:7px 14px; background:#6c757d;" onclick="closeEditBahrModal()">بند کن</button>
+        </div>
+    </div>
+
+    <div id="bahr-items-container"></div>
+    <button type="button" class="btn-back editable-text" data-key="btn_back_3" onclick="handleButtonEdit(event, this, showHome)" style="background-color:#6c757d; color:#ffffff;">← پشتر</button>
+</div>
+
+<!-- لبز بلد سیکشن -->
+<div id="labz-balad-section">
+    <h3 class="editable-text" data-key="labz_balad_heading" onclick="handleEditableClick(event, this)" style="color: #0088cc; margin-top: 0;">لبز بلد</h3>
+    
+    <!-- ایڈمن موڑ ءَ نوکیں گال گوں ہجا، ٹکر ءُ سبب/وتد ءَ مان کنگ ءِ فارم -->
+    <div id="admin-add-labz-box" class="admin-only-btn" style="background:#fffbe6; border:1px solid #ffe58f; padding:10px; border-radius:6px; margin-bottom:12px;">
+        <h4 class="editable-text" data-key="add_labz_heading" onclick="handleEditableClick(event, this)" style="margin:0 0 8px 0; color:#856404; font-size:14px;">➕ نوکیں گال (لفظ) لبز بلد ءَ مان کن</h4>
+        <input type="text" id="new-labz-word" data-ph-key="ph_new_labz_word" onclick="handlePlaceholderEdit(event, this)" placeholder="گال (مثلاً: لُنج یا مھروان)" style="margin-bottom:6px;">
+        <input type="text" id="new-labz-syllables" data-ph-key="ph_new_labz_syllables" onclick="handlePlaceholderEdit(event, this)" placeholder="گالانی ہجا / ٹکر (مثلاً: لُن جَ یا مھ رَ وان)" style="margin-bottom:6px;">
+        <input type="text" id="new-labz-hija" data-ph-key="ph_new_labz_hija" onclick="handlePlaceholderEdit(event, this)" placeholder="ہجائے کوتاہ و بلند (مثلاً: =- یا =-=)" style="margin-bottom:6px;">
+        <input type="text" id="new-labz-usool" data-ph-key="ph_new_labz_usool" onclick="handlePlaceholderEdit(event, this)" placeholder="سبب ءُ وتد (مثلاً: وتد مفروق + سبب خفیف)" style="margin-bottom:6px;">
+        <input type="text" id="new-labz-meaning" data-ph-key="ph_new_labz_meaning" onclick="handlePlaceholderEdit(event, this)" placeholder="معنیٰ (مثلاً: تھار / مھروان)" style="margin-bottom:6px;">
+        <button type="button" class="btn-submit editable-text" data-key="btn_add_labz" style="background-color:#28a745; padding:7px;" onclick="handleButtonEdit(event, this, addNewLabzEntry)">گال محفوظ کن</button>
+    </div>
+
+    <div class="admin-bar" data-style-key="labz_search_box" onclick="handleBarClick(event, this)" style="background:#f0f8ff; padding:10px; border-radius:5px; margin-bottom:15px; border:1px solid #b8daff;">
+        <h4 class="editable-text" data-key="labz_search_heading" onclick="handleEditableClick(event, this)" style="margin:0 0 8px 0; color:#004085; font-size:14px;">🔎 گال (لفظ) درگیج ات:</h4>
+        <input type="text" id="labz-input" data-ph-key="ph_labz_input" onclick="handlePlaceholderEdit(event, this)" placeholder="گال (لفظ) اد ءَ نبشتہ کن...">
+        <button type="button" class="btn-submit editable-text" data-key="btn_search_labz" onclick="handleButtonEdit(event, this, searchLabz)" style="background-color:#007bff; color:#ffffff;">تلاش ءُ تقطیع کن</button>
+        <div id="labz-result" onclick="event.stopPropagation()" style="display:none; margin-top: 10px; background: #ffffff; border: 1px solid #ddd; padding: 10px; border-radius: 5px; font-size: 14px; color:#222;"></div>
+    </div>
+    <button type="button" class="btn-back editable-text" data-key="btn_back_4" onclick="handleButtonEdit(event, this, showHome)" style="background-color:#6c757d; color:#ffffff;">← پشتر</button>
+</div>
+
+<!-- ہوم پیج کارڈز کنٹینر -->
+<div id="home-cards">
+    <div id="cards-wrapper">
+        <div class="card" onclick="handleCardMainClick(event, this, 'taqti')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_1_title" onclick="handleCardTextClick(event, this)">✒️ شئیرانی تقطیع</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_1_desc" onclick="handleCardTextClick(event, this)">وتی بلوچی شئیرانی سنگ ءُ دریابانی درگیج ءُ تقطیع کنگ ءِ ھاتر ءَ اد ءَ دستے بہ جن</div>
+        </div>
+        <div class="card" onclick="handleCardMainClick(event, this, 'islah')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_2_title" onclick="handleCardTextClick(event, this)">🖋️ شئیرانی اصلاح</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_2_desc" onclick="handleCardTextClick(event, this)">وتی بلوچی شئیرانی نزیک تریں سنگ ءُ دریابانی دریانی کشگ ءُ راست کنگ ءِ ھاتر ءَ اد ءَ دستے بہ جن</div>
+        </div>
+        <div class="card" onclick="handleCardMainClick(event, this, 'galaani')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_3_title" onclick="handleCardTextClick(event, this)">📖 گالانی تقطیع</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_3_desc" onclick="handleCardTextClick(event, this)">وتی گچینی گال ءِ تقطیع ءِ ھاتر ءَ اد ءَ دستے بہ جن</div>
+        </div>
+        <div class="card" onclick="handleCardMainClick(event, this, 'pajar')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_4_title" onclick="handleCardTextClick(event, this)">📚 سنگ ءُ دریاب ءِ پجار</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_4_desc" onclick="handleCardTextClick(event, this)">سنگ ، دریاب ، رد ءُ پیشرد ءِ زانگ ءِ ھاتر ءَ اد ءَ دستے بہ جن</div>
+        </div>
+        <div class="card" onclick="handleCardMainClick(event, this, 'bahr')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_5_title" onclick="handleCardTextClick(event, this)">🌊 دریابانی لڑ</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_5_desc" onclick="handleCardTextClick(event, this)">بلوچی عروضی دریابانی لڑ ءُ آوانی توارانی ارکان</div>
+        </div>
+        <div class="card" onclick="handleCardMainClick(event, this, 'labz')">
+            <button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+            <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)">
+                <h3 class="editable-text" data-key="card_6_title" onclick="handleCardTextClick(event, this)">📘 لبز بلد</h3>
+            </div>
+            <div class="card-body editable-text" data-key="card_6_desc" onclick="handleCardTextClick(event, this)">وتی گال ءَ اد ءَ نبشتہ کن ۔</div>
+        </div>
+    </div>
+
+    <!-- بیک اپ ءُ ڈاؤن لوڈ باکس -->
+    <div class="backup-box admin-only-btn admin-bar" id="backupBoxContainer" data-style-key="backup_box_bar" onclick="handleBarClick(event, this)" style="margin-top:15px; background-color:#ffffff; border:2px solid #0088cc; padding:12px; border-radius:6px; text-align:center;">
+        <h4 class="editable-text" data-key="backup_heading" onclick="handleEditableClick(event, this)" style="margin: 0 0 10px 0; font-size: 15px; font-weight: bold;">بیک اپ ءُ فایل</h4>
+        <button type="button" class="editable-text" data-key="btn_export_json" onclick="handleButtonEdit(event, this, exportDataBackup)" style="background-color: #0077b6; color: #ffffff; border: none; padding: 10px 12px; font-size: 13px; border-radius: 5px; cursor: pointer; width: 100%; margin-bottom: 8px; font-weight: bold; font-family: inherit;">
+            JSON بیک اپ ڈاؤن لوڈ کن
+        </button>
+        <button type="button" class="editable-text" data-key="btn_download_html" onclick="handleButtonEdit(event, this, downloadUpdatedCodeFile)" style="background-color: #5e35b1; color: #ffffff; border: none; padding: 10px 12px; font-size: 13px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; font-family: inherit;">
+            HTML ویب سائیٹ ڈاؤن لوڈ کن
+        </button>
+    </div>
+</div>
+</div>
+
+<script id="embedded-state-injector"></script>
+
+<script>
+let isAdmin = false;
+let currentEditingTarget = null;
+
+// ایمبیڈڈ اسٹیٹ بحال کنگ (اگر HTML ڈاؤن لوڈ بیگ ءِ وھد ءَ ڈیٹا مان کنگ بوتگ)
+(function restoreEmbeddedState() {
+    if (!window.__EMBEDDED_STATE__ || typeof window.__EMBEDDED_STATE__ !== "object") return;
+    const s = window.__EMBEDDED_STATE__;
+    if (s.bahrsData) localStorage.setItem("balochi_bahrs_list_v3", JSON.stringify(s.bahrsData));
+    if (s.labzDictionary) localStorage.setItem("balochi_labz_dict_v3", JSON.stringify(s.labzDictionary));
+    if (s.savedCustomTexts) localStorage.setItem("balochi_custom_texts", JSON.stringify(s.savedCustomTexts));
+    if (s.savedCustomStyles) localStorage.setItem("balochi_custom_styles", JSON.stringify(s.savedCustomStyles));
+    if (s.savedCustomPlaceholders) localStorage.setItem("balochi_custom_placeholders", JSON.stringify(s.savedCustomPlaceholders));
+    if (s.savedTaqtiOverrides) localStorage.setItem("balochi_taqti_overrides_v1", JSON.stringify(s.savedTaqtiOverrides));
+})();
+
+const defaultBahrs = [
+    {
+        name: "بحرِ ھزج مثمن سالم",
+        arkan: "مفاعیلن مفاعیلن مفاعیلن مفاعیلن",
+        arkanHija: "مَ فا عی لُن | مَ فا عی لُن | مَ فا عی لُن | مَ فا عی لُن",
+        pattern: "-=== -=== -=== -===",
+        usool: "وتدِ مجموع (-=) + سببِ خفیف (=) + سببِ خفیف (=) [×4]",
+        example: "پدانودات بے گوارت منی دردانی گا بارت"
+    },
+    {
+        name: "بحرِ رمل مثمن محذوف",
+        arkan: "فاعلاتن فاعلاتن فاعلاتن فاعلن",
+        arkanHija: "فا عِ لا تُن | فا عِ لا تُن | فا عِ لا تُن | فا عِ لُن",
+        pattern: "=-== =-== =-== =-=",
+        usool: "سببِ خفیف (=) + وتدِ مجموع (-=) + سببِ خفیف (=) [×3] + وتدِ مفروق (=-) + سببِ خفیف (=)",
+        example: "دل منی پہ تو زھیر انت بیا منی مھروان"
+    },
+    {
+        name: "بحرِ متقارب مثمن سالم",
+        arkan: "فعولن فعولن فعولن فعولن",
+        arkanHija: "فَ عو لُن | فَ عو لُن | فَ عو لُن | فَ عو لُن",
+        pattern: "-== -== -== -==",
+        usool: "وتدِ مجموع (-=) + سببِ خفیف (=) [×4]",
+        example: "بیا کہ مئے دل تئی راہ ءَ چاریت"
+    },
+    {
+        name: "بحرِ ھزج مسدس محذوف",
+        arkan: "مفاعیلن مفاعیلن فعولن",
+        arkanHija: "مَ فا عی لُن | مَ فا عی لُن | فَ عو لُن",
+        pattern: "-=== -=== -==",
+        usool: "وتدِ مجموع (-=) + سببِ خفیف (=) + سببِ خفیف (=) [×2] + وتدِ مجموع (-=) + سببِ خفیف (=)",
+        example: "تئی یاداں منی دل برتگ امروز"
+    },
+    {
+        name: "بحرِ متدارک مثمن سالم",
+        arkan: "فاعلن فاعلن فاعلن فاعلن",
+        arkanHija: "فا عِ لُن | فا عِ لُن | فا عِ لُن | فا عِ لُن",
+        pattern: "=-= =-= =-= =-=",
+        usool: "سببِ خفیف (=) + وتدِ مجموع (-=) [×4]",
+        example: "وش اتک ئے تو منی دوستیں سنگت"
+    }
+];
+
+let bahrsData = JSON.parse(localStorage.getItem("balochi_bahrs_list_v3")) || JSON.parse(localStorage.getItem("balochi_bahrs_list_v2")) || defaultBahrs;
+
+function saveBahrsToStorage() {
+    localStorage.setItem("balochi_bahrs_list_v3", JSON.stringify(bahrsData));
+}
+
+const defaultLabzDictionary = {
+    "پدانودات": { code: "-===-", syllables: ["پَ", "دا", "نو", "دا", "تَ"], hija: "کوتاہ + بلند + بلند + بلند + کوتاہ (پَ - دا - نو - دا - تَ)", usool: "وتدِ مجموع (-=) + سببِ خفیف (=) + سببِ خفیف (=) + ہجائے کوتاہ (-)", meaning: "پدانودات" },
+    "بے": { code: "=", syllables: ["بے"], hija: "بلند (بے)", usool: "سببِ خفیف (=)", meaning: "بے / بغیر" },
+    "گوارت": { code: "-=", syllables: ["گُا", "رِت"], hija: "کوتاہ + بلند (گُا - رِت)", usool: "وتدِ مجموع (-=)", meaning: "گوارت / برساتا ہے" },
+    "منی": { code: "-=", syllables: ["مَ", "نی"], hija: "کوتاہ + بلند (مَ - نی)", usool: "وتدِ مجموع (-=)", meaning: "منی" },
+    "دردانی": { code: "==-", syllables: ["در", "دا", "نَ"], hija: "بلند + بلند + کوتاہ (در - دا - نَ)", usool: "سببِ خفیف (=) + وتدِ مفروق (=-)", meaning: "دردانی" },
+    "گا": { code: "=", syllables: ["گا"], hija: "بلند (گا)", usool: "سببِ خفیف (=)", meaning: "گا" },
+    "بارت": { code: "-=", syllables: ["بِا", "رِت"], hija: "کوتاہ + بلند (بِا - رِت)", usool: "وتدِ مجموع (-=)", meaning: "بارت / لے جاتا ہے" },
+    "دریاب": { code: "==", syllables: ["در", "یاب"], hija: "بلند + بلند (در - یاب)", usool: "سببِ خفیف (=) + سببِ خفیف (=)", meaning: "سمندر / بحر" },
+    "بلوچ": { code: "-=", syllables: ["بَ", "لوچ"], hija: "کوتاہ + بلند (بَ - لوچ)", usool: "وتدِ مجموع (-=)", meaning: "بلوچ قوم" },
+    "شئیر": { code: "=", syllables: ["شئیر"], hija: "بلند (شئیر)", usool: "سببِ خفیف (=)", meaning: "شعر / نظم" },
+    "گال": { code: "=", syllables: ["گال"], hija: "بلند (گال)", usool: "سببِ خفیف (=)", meaning: "لفظ / گپ" },
+    "مھروان": { code: "=-=", syllables: ["مھ", "رَ", "وان"], hija: "بلند + کوتاہ + بلند (مھ - رَ - وان)", usool: "وتدِ مفروق (=-) + سببِ خفیف (=)", meaning: "مھروان / دوست" },
+    "زھیر": { code: "-=", syllables: ["زَ", "ھیر"], hija: "کوتاہ + بلند (زَ - ھیر)", usool: "وتدِ مجموع (-=)", meaning: "یاد / زھیر" },
+    "سنگ": { code: "=", syllables: ["سنگ"], hija: "بلند (سنگ)", usool: "سببِ خفیف (=)", meaning: "وزن / رکن" },
+    "ھاتر": { code: "==", syllables: ["ھا", "تر"], hija: "بلند + بلند (ھا - تر)", usool: "سببِ خفیف (=) + سببِ خفیف (=)", meaning: "ھاتر / واسطہ" },
+    "وتی": { code: "-=", syllables: ["وَ", "تی"], hija: "کوتاہ + بلند (وَ - تی)", usool: "وتدِ مجموع (-=)", meaning: "وتی" },
+    "ھمد": { code: "==", syllables: ["ھم", "د"], hija: "بلند + بلند (ھم - د)", usool: "سببِ خفیف (=) + سببِ خفیف (=)", meaning: "ھمد" },
+    "دل": { code: "=", syllables: ["دل"], hija: "بلند (دل)", usool: "سببِ خفیف (=)", meaning: "دل" },
+    "گوں": { code: "=", syllables: ["گوں"], hija: "بلند (گوں)", usool: "سببِ خفیف (=)", meaning: "گوں" },
+    "تئی": { code: "-=", syllables: ["تَ", "ئی"], hija: "کوتاہ + بلند (تَ - ئی)", usool: "وتدِ مجموع (-=)", meaning: "تئی" },
+    "مھر": { code: "=", syllables: ["مھر"], hija: "بلند (مھر)", usool: "سببِ خفیف (=)", meaning: "مھر" },
+    "ءَ": { code: "-", syllables: ["ءَ"], hija: "کوتاہ (ءَ)", usool: "متحرکِ مفرد (-)", meaning: "حرفِ ربط" }
+};
+
+let labzDictionary = Object.assign({}, defaultLabzDictionary, JSON.parse(localStorage.getItem("balochi_labz_dict_v3") || "{}"));
+
+function saveLabzDictionary() {
+    localStorage.setItem("balochi_labz_dict_v3", JSON.stringify(labzDictionary));
+}
+
+let savedCustomTexts = JSON.parse(localStorage.getItem("balochi_custom_texts")) || {};
+let savedCustomStyles = JSON.parse(localStorage.getItem("balochi_custom_styles")) || {};
+let savedCustomPlaceholders = JSON.parse(localStorage.getItem("balochi_custom_placeholders")) || {};
+let savedTaqtiOverrides = JSON.parse(localStorage.getItem("balochi_taqti_overrides_v1")) || {};
+
+function saveTaqtiOverrides() {
+    localStorage.setItem("balochi_taqti_overrides_v1", JSON.stringify(savedTaqtiOverrides));
+}
+
+function showToast(msg) {
+    let t = document.getElementById("toast-notification");
+    if (!t) return;
+    t.innerText = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 2500);
+}
+
+function getCustomText(key, defaultText) {
+    return savedCustomTexts[key] !== undefined ? savedCustomTexts[key] : defaultText;
+}
+
+function toggleAdminBox(e) {
+    if (e) e.stopPropagation();
+    if (isAdmin) {
+        isAdmin = false;
+        let badge = document.getElementById("auth-badge");
+        if (badge) {
+            badge.innerText = "یوزر موڑ";
+            badge.style.background = "#d4af37";
+            badge.style.color = "#000";
+        }
+        document.getElementById("app-body").classList.remove("admin-mode");
+        let box = document.getElementById("adminBoxContainer");
+        if (box) box.style.display = "none";
+        if (document.getElementById("bahr-list-section").style.display === "block") renderBahrList();
+        showToast("یوزر موڑ فعال بوت!");
+        return;
+    }
+    let box = document.getElementById("adminBoxContainer");
+    if (box) {
+        box.style.display = (box.style.display === "flex") ? "none" : "flex";
+    }
+}
+
+function verifyInlineAdmin() {
+    showToast("ایڈمین اختیار صرف MongoDB ءَ جوڑ کُتگیں ایپ ءَ کار کننت۔");
+}
+
+function rgbToHex(rgb) {
+    if (!rgb || rgb === "transparent" || rgb === "rgba(0, 0, 0, 0)") return "#ffffff";
+    if (rgb.startsWith("#")) return rgb;
+    let parts = rgb.match(/\d+/g);
+    if (!parts || parts.length < 3) return "#ffffff";
+    return "#" + parts.slice(0, 3).map(x => parseInt(x, 10).toString(16).padStart(2, "0")).join("");
+}
+
+function openEditModalFor(el) {
+    if (!isAdmin || !el) return;
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+        startInlinePlaceholderEdit(el);
+        return;
+    }
+    startInlineEdit(el);
+}
+
+function startInlinePlaceholderEdit(el) {
+    if (!isAdmin || !el) return;
+    if (currentEditingTarget && currentEditingTarget !== el) {
+        if (currentEditingTarget.tagName === "INPUT" || currentEditingTarget.tagName === "TEXTAREA") {
+            saveInlinePlaceholder(currentEditingTarget);
+        } else {
+            saveInlineElement(currentEditingTarget);
+        }
+    }
+    currentEditingTarget = el;
+    el.dataset.origType = el.type || "";
+    el.dataset.origVal = el.value || "";
+    el.value = el.placeholder || "";
+    el.classList.add("inline-editing-active");
+    el.focus();
+    el.select();
+
+    let cs = window.getComputedStyle(el);
+    let bgPicker = document.getElementById("inline-bg-picker");
+    let fgPicker = document.getElementById("inline-fg-picker");
+    let toolbar = document.getElementById("inline-color-toolbar");
+    if (bgPicker) bgPicker.value = rgbToHex(cs.backgroundColor);
+    if (fgPicker) fgPicker.value = rgbToHex(cs.color);
+    if (toolbar) toolbar.style.display = "flex";
+
+    if (!el.dataset.phInlineBound) {
+        el.dataset.phInlineBound = "1";
+        el.addEventListener("blur", function() {
+            setTimeout(() => {
+                if (currentEditingTarget === el && document.activeElement !== el) {
+                    saveInlinePlaceholder(el);
+                }
+            }, 120);
+        });
+        el.addEventListener("keydown", function(ev) {
+            if (ev.key === "Enter" && el.tagName === "INPUT") {
+                ev.preventDefault();
+                el.blur();
+            }
+        });
+    }
+}
+
+function saveInlinePlaceholder(el) {
+    if (!el) return;
+    el.classList.remove("inline-editing-active");
+    let toolbar = document.getElementById("inline-color-toolbar");
+    if (toolbar) toolbar.style.display = "none";
+
+    let newPh = el.value.trim();
+    if (newPh) {
+        el.placeholder = newPh;
+        let pk = el.getAttribute("data-ph-key");
+        if (pk) {
+            savedCustomPlaceholders[pk] = newPh;
+            localStorage.setItem("balochi_custom_placeholders", JSON.stringify(savedCustomPlaceholders));
+        }
+    }
+    el.value = el.dataset.origVal || "";
+    if (currentEditingTarget === el) {
+        currentEditingTarget = null;
+    }
+    showToast("خانہ ءِ لبز ھمد ءَ محفوظ بوت!");
+}
+
+function startInlineEdit(el) {
+    if (!isAdmin || !el) return;
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+        startInlinePlaceholderEdit(el);
+        return;
+    }
+    if (currentEditingTarget && currentEditingTarget !== el) {
+        if (currentEditingTarget.tagName === "INPUT" || currentEditingTarget.tagName === "TEXTAREA") {
+            saveInlinePlaceholder(currentEditingTarget);
+        } else {
+            saveInlineElement(currentEditingTarget);
+        }
+    }
+    currentEditingTarget = el;
+    el.setAttribute("contenteditable", "true");
+    el.classList.add("inline-editing-active");
+    el.focus();
+
+    let cs = window.getComputedStyle(el);
+    let bgPicker = document.getElementById("inline-bg-picker");
+    let fgPicker = document.getElementById("inline-fg-picker");
+    let toolbar = document.getElementById("inline-color-toolbar");
+    if (bgPicker) bgPicker.value = rgbToHex(cs.backgroundColor);
+    if (fgPicker) fgPicker.value = rgbToHex(cs.color);
+    if (toolbar) toolbar.style.display = "flex";
+
+    if (!el.dataset.inlineBound) {
+        el.dataset.inlineBound = "1";
+        el.addEventListener("blur", function() {
+            setTimeout(() => {
+                if (currentEditingTarget === el && document.activeElement !== el) {
+                    saveInlineElement(el);
+                }
+            }, 120);
+        });
+        el.addEventListener("keydown", function(ev) {
+            if (ev.key === "Enter" && !ev.shiftKey) {
+                ev.preventDefault();
+                el.blur();
+            }
+        });
+    }
+}
+
+function applyInlineColors() {
+    if (!currentEditingTarget) return;
+    let bgColor = document.getElementById("inline-bg-picker").value;
+    let txtColor = document.getElementById("inline-fg-picker").value;
+    currentEditingTarget.style.backgroundColor = bgColor;
+    currentEditingTarget.style.color = txtColor;
+}
+
+function syncWordSyllablesWithCode(word, newCode, existingSyls) {
+    let cleanCode = (newCode || "").replace(/[^=-]/g, "");
+    if (!cleanCode) return existingSyls || [word];
+    if (Array.isArray(existingSyls) && existingSyls.length === cleanCode.length) {
+        return existingSyls;
+    }
+    let autoSyls = analyzeProsodicWord(word, "", true).syllables || [];
+    if (autoSyls.length === cleanCode.length) {
+        return autoSyls;
+    }
+    let chars = Array.from(word.replace(/[،۔؟!؛:"'()]/g, "").trim());
+    let len = cleanCode.length;
+    if (chars.length === 0) return cleanCode.split("");
+    let res = [];
+    for (let i = 0; i < len; i++) {
+        let start = Math.floor((i * chars.length) / len);
+        let end = Math.floor(((i + 1) * chars.length) / len);
+        let chunk = chars.slice(start, Math.max(start + 1, end)).join("");
+        res.push(chunk || (cleanCode[i] === "=" ? "—" : "ـ"));
+    }
+    return res;
+}
+
+function clearLineTaqtiOverrides(linePrefix) {
+    if (!linePrefix) return;
+    Object.keys(savedTaqtiOverrides).forEach(k => {
+        if (k.startsWith(linePrefix + "_")) {
+            delete savedTaqtiOverrides[k];
+        }
+    });
+    saveTaqtiOverrides();
+}
+
+function finishInlineEditing() {
+    if (!currentEditingTarget) return;
+    if (currentEditingTarget.tagName === "INPUT" || currentEditingTarget.tagName === "TEXTAREA") {
+        saveInlinePlaceholder(currentEditingTarget);
+    } else {
+        saveInlineElement(currentEditingTarget);
+    }
+}
+
+function saveInlineElement(el) {
+    if (!el) return;
+    el.removeAttribute("contenteditable");
+    el.classList.remove("inline-editing-active");
+    let toolbar = document.getElementById("inline-color-toolbar");
+    if (toolbar) toolbar.style.display = "none";
+
+    let val = el.innerText.trim();
+    let cs = window.getComputedStyle(el);
+    let bgColor = el.style.backgroundColor || cs.backgroundColor;
+    let txtColor = el.style.color || cs.color;
+
+    let key = el.getAttribute("data-key") || el.getAttribute("data-auto-key") || el.getAttribute("data-style-key");
+    if (!key && !el.classList.contains("taqti-editable-cell") && !el.hasAttribute("data-bahr-idx")) {
+        key = "custom_el_" + Math.random().toString(36).substr(2, 9);
+        el.setAttribute("data-key", key);
+    }
+    if (key) {
+        savedCustomTexts[key] = val;
+        localStorage.setItem("balochi_custom_texts", JSON.stringify(savedCustomTexts));
+        savedCustomStyles[key] = { bg: bgColor, color: txtColor };
+        localStorage.setItem("balochi_custom_styles", JSON.stringify(savedCustomStyles));
+    }
+
+    let bIdx = el.getAttribute("data-bahr-idx");
+    let bField = el.getAttribute("data-bahr-field");
+    if (bIdx !== null && bField && bahrsData[parseInt(bIdx, 10)]) {
+        bahrsData[parseInt(bIdx, 10)][bField] = val;
+        saveBahrsToStorage();
+    }
+
+    let shouldRerenderTaqti = false;
+    if (el.classList && el.classList.contains("taqti-editable-cell")) {
+        let tKey = el.getAttribute("data-taqti-key");
+        let wName = el.getAttribute("data-word-name");
+        let fieldType = el.getAttribute("data-field-type");
+        let lineMatch = tKey ? tKey.match(/^(line_\d+)_/) : null;
+        let linePrefix = lineMatch ? lineMatch[1] : null;
+
+        if (wName && fieldType) {
+            if (!labzDictionary[wName]) {
+                let base = analyzeProsodicWord(wName, "", true);
+                labzDictionary[wName] = {
+                    code: base.code,
+                    syllables: base.syllables,
+                    hija: base.hijaText,
+                    usool: base.usoolText,
+                    meaning: "ایڈیٹ شدہ گال"
+                };
+            }
+            if (fieldType === "code") {
+                let cleanCode = val.replace(/[^=-]/g, "") || val;
+                labzDictionary[wName].code = cleanCode;
+                labzDictionary[wName].syllables = syncWordSyllablesWithCode(wName, cleanCode, labzDictionary[wName].syllables);
+                labzDictionary[wName].hija = cleanCode.split("").map(c => c === "=" ? "بلند (=)" : "کوتاہ (-)").join(" + ");
+                labzDictionary[wName].usool = decomposeIntoUsool(cleanCode);
+                if (linePrefix) clearLineTaqtiOverrides(linePrefix);
+                shouldRerenderTaqti = true;
+            } else if (fieldType === "syllable") {
+                let newSyls = val.split(/\s+/).filter(Boolean);
+                labzDictionary[wName].syllables = newSyls;
+                if (tKey) {
+                    savedTaqtiOverrides[tKey] = { text: val, bg: bgColor, color: txtColor };
+                    saveTaqtiOverrides();
+                }
+            } else if (fieldType === "word" && val && val !== wName) {
+                let oldEntry = labzDictionary[wName];
+                delete labzDictionary[wName];
+                labzDictionary[val] = oldEntry;
+                if (linePrefix) clearLineTaqtiOverrides(linePrefix);
+                shouldRerenderTaqti = true;
+            }
+            saveLabzDictionary();
+        } else if (tKey) {
+            savedTaqtiOverrides[tKey] = {
+                text: val,
+                bg: bgColor,
+                color: txtColor
+            };
+            saveTaqtiOverrides();
+        }
+    }
+
+    if (currentEditingTarget === el) {
+        currentEditingTarget = null;
+    }
+    if (shouldRerenderTaqti && document.getElementById("poetry") && document.getElementById("poetry").value.trim()) {
+        check();
+    }
+    showToast("ھمد ءَ محفوظ بوت!");
+}
+
+function handleEditableClick(e, el) {
+    if (!isAdmin) return;
+    e.stopPropagation();
+    startInlineEdit(el);
+}
+
+function handlePlaceholderEdit(e, el) {
+    if (!isAdmin) return;
+    e.stopPropagation();
+    startInlinePlaceholderEdit(el);
+}
+
+function handleBarClick(e, el) {
+    if (!isAdmin) return;
+    if (e.target !== el && !e.target.classList.contains("editable-text")) return;
+    e.stopPropagation();
+    startInlineEdit(el);
+}
+
+function handleButtonEdit(e, el, normalFn) {
+    if (isAdmin) {
+        e.stopPropagation();
+        startInlineEdit(el);
+        return;
+    }
+    if (typeof normalFn === "function") normalFn();
+}
+
+function handleCardTextClick(e, el) {
+    if (!isAdmin) return;
+    e.stopPropagation();
+    startInlineEdit(el);
+}
+
+function handleCardBarClick(e, el) {
+    if (!isAdmin) return;
+    if (e.target !== el) return;
+    e.stopPropagation();
+    startInlineEdit(el);
+}
+
+function openCardByElement(cardEl) {
+    if (!cardEl) return;
+    let cardType = cardEl.getAttribute("data-card-type");
+    if (!cardType) {
+        let heading = cardEl.querySelector("h3") ? cardEl.querySelector("h3").innerText : "";
+        if (heading.includes("پجار")) cardType = "pajar";
+        else if (heading.includes("دریابانی لڑ")) cardType = "bahr";
+        else if (heading.includes("لبز بلد")) cardType = "labz";
+        else cardType = "taqti";
+    }
+    if (cardType === "pajar") {
+        openPajarSection(true);
+    } else if (cardType === "bahr") {
+        openBahrListSection(true);
+    } else if (cardType === "labz") {
+        openLabzBaladSection(true);
+    } else {
+        openSectionFromCard(cardEl, true);
+    }
+}
+
+function handleCardMainClick(e, el, type) {
+    if (isAdmin) return;
+    let cardEl = el || (e && e.target ? e.target.closest(".card") : null);
+    if (type && cardEl) {
+        cardEl.setAttribute("data-card-type", type);
+    }
+    openCardByElement(cardEl);
+}
+
+function setTransparentBg() {
+    if (!currentEditingTarget) return;
+    currentEditingTarget.style.backgroundColor = "transparent";
+    let key = currentEditingTarget.getAttribute("data-key") || currentEditingTarget.getAttribute("data-auto-key") || currentEditingTarget.getAttribute("data-style-key");
+    if (key) {
+        savedCustomStyles[key] = savedCustomStyles[key] || {};
+        savedCustomStyles[key].bg = "transparent";
+        localStorage.setItem("balochi_custom_styles", JSON.stringify(savedCustomStyles));
+    }
+    showToast("پس منظر شفاف کنگ بوت!");
+}
+
+function assignAutoKeys() {
+    document.querySelectorAll(".editable-text").forEach((el, index) => {
+        if (!el.getAttribute("data-key") && !el.getAttribute("data-auto-key")) {
+            el.setAttribute("data-auto-key", "auto_key_" + index);
+        }
+    });
+}
+
+function applySavedCustomizations() {
+    for (let k in savedCustomTexts) {
+        let el = document.querySelector(`[data-key="${k}"], [data-auto-key="${k}"]`);
+        if (el) el.innerText = savedCustomTexts[k];
+    }
+    for (let k in savedCustomStyles) {
+        let el = document.querySelector(`[data-key="${k}"], [data-style-key="${k}"], [data-auto-key="${k}"]`);
+        if (el) {
+            if (savedCustomStyles[k].bg) el.style.backgroundColor = savedCustomStyles[k].bg;
+            if (savedCustomStyles[k].color) el.style.color = savedCustomStyles[k].color;
+        }
+    }
+    for (let k in savedCustomPlaceholders) {
+        let el = document.querySelector(`[data-ph-key="${k}"]`);
+        if (el) el.placeholder = savedCustomPlaceholders[k];
+    }
+}
+
+function showHome() {
+    document.getElementById("home-cards").style.display = "block";
+    document.getElementById("taqti-section").style.display = "none";
+    document.getElementById("pajar-section").style.display = "none";
+    document.getElementById("bahr-list-section").style.display = "none";
+    document.getElementById("labz-balad-section").style.display = "none";
+}
+
+function openSectionFromCard(cardEl, forceOpen) {
+    if (isAdmin && !forceOpen) return;
+    let title = cardEl.querySelector("h3").innerText;
+    let desc = cardEl.querySelector(".card-body").innerText;
+    document.getElementById("form-title").innerText = title;
+    document.getElementById("form-desc").innerText = desc;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("home-cards").style.display = "none";
+    document.getElementById("taqti-section").style.display = "block";
+}
+
+function openPajarSection(forceOpen) {
+    if (isAdmin && !forceOpen) return;
+    document.getElementById("home-cards").style.display = "none";
+    document.getElementById("pajar-section").style.display = "block";
+}
+
+function openBahrListSection(forceOpen) {
+    if (isAdmin && !forceOpen) return;
+    document.getElementById("home-cards").style.display = "none";
+    document.getElementById("bahr-list-section").style.display = "block";
+    renderBahrList();
+}
+
+function openLabzBaladSection(forceOpen) {
+    if (isAdmin && !forceOpen) return;
+    document.getElementById("home-cards").style.display = "none";
+    document.getElementById("labz-balad-section").style.display = "block";
+}
+
+function renderBahrList() {
+    let container = document.getElementById("bahr-items-container");
+    if (!container) return;
+    let lblArkan = getCustomText("bahr_item_lbl_arkan", "ارکان:");
+    let lblArkanHija = getCustomText("bahr_item_lbl_arkan_hija", "ارکانانی ہجا:");
+    let lblPattern = getCustomText("bahr_item_lbl_pattern", "ہجائے کوتاہ و بلند (= ءُ -):");
+    let lblUsool = getCustomText("bahr_item_lbl_usool", "سبب ءُ وتد:");
+    let lblExample = getCustomText("bahr_item_lbl_example", "مثال:");
+    let btnEditTxt = getCustomText("bahr_item_btn_edit", "✏️ ایڈٹ کن");
+    let btnDelTxt = getCustomText("bahr_item_btn_del", "🗑️ هٹائیں");
+
+    let html = "";
+    bahrsData.forEach((b, idx) => {
+        html += `<div style="background:#f9f9f9; border:1px solid #ddd; border-right:4px solid #0088cc; padding:10px; border-radius:6px; margin-bottom:10px; position:relative;">
+            <div style="margin-bottom:6px; display:${isAdmin ? 'flex' : 'none'}; gap:6px; align-items:center; flex-wrap:wrap;">
+                <button type="button" onclick="openEditBahrModal(${idx})" style="background:#ff9800; color:#fff; border:none; padding:3px 8px; border-radius:4px; font-size:12px; cursor:pointer; font-family:inherit;">${btnEditTxt}</button>
+                <button type="button" onclick="deleteBahr(${idx})" style="background:#dc3545; color:#fff; border:none; padding:3px 8px; border-radius:4px; font-size:12px; cursor:pointer; font-family:inherit;">${btnDelTxt}</button>
+            </div>
+            <div style="font-weight:bold; color:#0088cc; font-size:15px;">${idx + 1}. <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="name" onclick="handleEditableClick(event, this)">${b.name}</span></div>
+            <div style="color:#28a745; font-size:14px; margin:4px 0; font-weight:bold;">
+                <span>${lblArkan}</span> <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="arkan" onclick="handleEditableClick(event, this)">${b.arkan}</span>
+            </div>
+            <div style="color:#00695c; font-size:13px; margin:4px 0; font-weight:bold; background:#e0f2f1; padding:3px 7px; border-radius:4px;">
+                <span>${lblArkanHija}</span> <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="arkanHija" onclick="handleEditableClick(event, this)">${b.arkanHija || ""}</span>
+            </div>
+            <div style="color:#444; font-size:14px; font-weight:bold; letter-spacing:1px;" dir="rtl">
+                <span>${lblPattern}</span> <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="pattern" onclick="handleEditableClick(event, this)" style="direction:rtl; unicode-bidi:embed; color:#d9534f;">${b.pattern}</span>
+            </div>
+            <div style="color:#5e35b1; font-size:13px; margin:4px 0; font-weight:bold;">
+                <span>${lblUsool}</span> <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="usool" onclick="handleEditableClick(event, this)">${b.usool || "وتد ءُ سبب"}</span>
+            </div>
+            <div style="color:#333; font-size:13px; margin-top:4px; background:#fff; padding:4px 8px; border-radius:4px; border:1px dashed #ccc;">
+                <span>${lblExample}</span> <span class="editable-text" data-bahr-idx="${idx}" data-bahr-field="example" onclick="handleEditableClick(event, this)">${b.example}</span>
+            </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+function openEditBahrModal(idx) {
+    let b = bahrsData[idx];
+    if (!b) return;
+    let box = document.getElementById("edit-bahr-inline-box");
+    document.getElementById("edit-bahr-index").value = idx;
+    document.getElementById("edit-bahr-name").value = b.name;
+    document.getElementById("edit-bahr-arkan").value = b.arkan;
+    document.getElementById("edit-bahr-arkan-hija").value = b.arkanHija || "";
+    document.getElementById("edit-bahr-pattern").value = b.pattern;
+    document.getElementById("edit-bahr-usool").value = b.usool || "";
+    document.getElementById("edit-bahr-example").value = b.example;
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closeEditBahrModal() {
+    document.getElementById("edit-bahr-inline-box").style.display = "none";
+}
+
+function saveEditedBahr() {
+    let idx = parseInt(document.getElementById("edit-bahr-index").value, 10);
+    if (isNaN(idx) || !bahrsData[idx]) return;
+    bahrsData[idx] = {
+        name: document.getElementById("edit-bahr-name").value.trim(),
+        arkan: document.getElementById("edit-bahr-arkan").value.trim(),
+        arkanHija: document.getElementById("edit-bahr-arkan-hija").value.trim(),
+        pattern: document.getElementById("edit-bahr-pattern").value.trim(),
+        usool: document.getElementById("edit-bahr-usool").value.trim(),
+        example: document.getElementById("edit-bahr-example").value.trim()
+    };
+    saveBahrsToStorage();
+    renderBahrList();
+    closeEditBahrModal();
+    showToast("دریاب گوں سوبمندی ءَ محفوظ بوت!");
+}
+
+function addNewBahr() {
+    let name = document.getElementById("new-bahr-name").value.trim();
+    let arkan = document.getElementById("new-bahr-arkan").value.trim();
+    let arkanHija = document.getElementById("new-bahr-arkan-hija").value.trim();
+    let pattern = document.getElementById("new-bahr-pattern").value.trim();
+    let usool = document.getElementById("new-bahr-usool").value.trim();
+    let example = document.getElementById("new-bahr-example").value.trim();
+    if (!name || !arkan || !pattern) {
+        showToast("دریاب ءِ نام، ارکان ءُ ہجا نبشتہ کن!");
+        return;
+    }
+    bahrsData.push({ name, arkan, arkanHija, pattern, usool, example });
+    saveBahrsToStorage();
+    renderBahrList();
+    document.getElementById("new-bahr-name").value = "";
+    document.getElementById("new-bahr-arkan").value = "";
+    document.getElementById("new-bahr-arkan-hija").value = "";
+    document.getElementById("new-bahr-pattern").value = "";
+    document.getElementById("new-bahr-usool").value = "";
+    document.getElementById("new-bahr-example").value = "";
+    showToast("نوکیں دریاب جوڑ بوت!");
+}
+
+function deleteBahr(idx) {
+    bahrsData.splice(idx, 1);
+    saveBahrsToStorage();
+    renderBahrList();
+    showToast("دریاب ہٹا دیگ بوت!");
+}
+
+function decomposeIntoUsool(codeStr) {
+    let clean = (codeStr || "").replace(/[^=-]/g, "");
+    let parts = [];
+    let i = 0;
+    while (i < clean.length) {
+        if (clean.slice(i, i + 2) === "-=") {
+            parts.push("وتدِ مجموع (-=)");
+            i += 2;
+        } else if (clean.slice(i, i + 2) === "=-") {
+            parts.push("وتدِ مفروق (=-)");
+            i += 2;
+        } else if (clean.slice(i, i + 2) === "--") {
+            parts.push("سببِ ثقیل (--)");
+            i += 2;
+        } else if (clean[i] === "=") {
+            parts.push("سببِ خفیف (=)");
+            i += 1;
+        } else {
+            parts.push("ہجائے کوتاہ (-)");
+            i += 1;
+        }
+    }
+    return parts.join(" + ");
+}
+
+function normalizeLookupWord(w) {
+    return (w || "")
+        .replace(/[،۔؟!؛:"'()\-ـ]/g, "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[کك]/g, "ک")
+        .replace(/[يےى]/g, "ی")
+        .replace(/[ھہە]/g, "ہ")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ی")
+        .replace(/\s+/g, "")
+        .trim();
+}
+
+function findLabzEntry(word) {
+    let raw = (word || "").replace(/[،۔؟!؛:"'()]/g, "").trim();
+    if (!raw) return null;
+
+    // 1. دقیق میچ (بغیر اعراب ھم)
+    if (labzDictionary[raw]) return { key: raw, entry: labzDictionary[raw] };
+
+    // 2. نارملائزڈ میچ (بغیر زبر/زیر/پیش ءُ یکیں حروف)
+    let norm = normalizeLookupWord(raw);
+    if (norm && labzDictionary[norm]) return { key: norm, entry: labzDictionary[norm] };
+
+    // 3. درستیں لغات ءِ تہہ ءَ گوں ترندی ءَ تلاشی
+    for (let k in labzDictionary) {
+        if (k === raw || normalizeLookupWord(k) === norm) {
+            return { key: k, entry: labzDictionary[k] };
+        }
+    }
+
+    // 4. اگر گال ءِ سر ءَ یا دم ءَ ءَ، ئے، اں، ات وڑیں گیشیں توارے ھست گڑا بنکی گال ءَ درگیج
+    const suffixes = ["انی", "یں", "اں", "ئے", "ءَ", "ءِ", "ءُ", "ات", "انت", "نت"];
+    for (let sfx of suffixes) {
+        if (norm.length > sfx.length + 1 && norm.endsWith(sfx)) {
+            let stem = norm.slice(0, norm.length - sfx.length);
+            for (let k in labzDictionary) {
+                if (normalizeLookupWord(k) === stem) {
+                    let baseEntry = labzDictionary[k];
+                    let sfxAnalyzed = analyzeProsodicWord(sfx, "", true);
+                    let mergedCode = (baseEntry.code || "").replace(/[^=-]/g, "") + (sfxAnalyzed.code || "");
+                    let mergedSyls = [
+                        ...(Array.isArray(baseEntry.syllables) && baseEntry.syllables.length ? baseEntry.syllables : [raw]),
+                        ...(sfxAnalyzed.syllables || [])
+                    ];
+                    return {
+                        key: k,
+                        entry: {
+                            code: mergedCode,
+                            syllables: mergedSyls,
+                            hija: baseEntry.hija || decomposeIntoUsool(mergedCode),
+                            usool: baseEntry.usool || decomposeIntoUsool(mergedCode),
+                            meaning: baseEntry.meaning || raw
+                        }
+                    };
+                }
+            }
+        }
+    }
+
+    return null;
+}
+
+function analyzeProsodicWord(word, nextWord, skipDict) {
+    let clean = word.replace(/[،۔؟!؛:"'()]/g, "").trim();
+    if (!clean) return { word: "", code: "", syllables: [], hijaText: "", usoolText: "", source: "empty" };
+
+    // اگر skipDict true نہ انت گڑا اول لبز بلد ءَ تلاشی کن
+    if (!skipDict) {
+        let found = findLabzEntry(clean);
+        if (found) {
+            let entry = found.entry;
+            let codeOnly = (entry.code || "").replace(/[^=-]/g, "");
+            let hasCustomSyls = Array.isArray(entry.syllables) && entry.syllables.length > 0;
+            let syls = hasCustomSyls
+                ? entry.syllables
+                : syncWordSyllablesWithCode(clean, codeOnly, []);
+            return {
+                word: clean,
+                code: codeOnly,
+                syllables: syls,
+                hijaText: entry.hija || codeOnly.split("").map(c => c === "=" ? "بلند (=)" : "کوتاہ (-)").join(" + "),
+                usoolText: entry.usool || decomposeIntoUsool(codeOnly),
+                source: "لبز بلد",
+                fromDict: true
+            };
+        }
+    }
+
+    let normalized = clean
+        .replace(/([بپتٹجچدڈکگ])ھ/g, "$1")
+        .replace(/آ/g, "اا")
+        .replace(/ں/g, "");
+
+    if (normalized === "ء" || normalized === "ءَ" || normalized === "ءِ" || normalized === "ءُ") {
+        return {
+            word: clean,
+            code: "-",
+            syllables: [clean],
+            hijaText: "کوتاہ (" + clean + ")",
+            usoolText: "ہجائے کوتاہ (-)",
+            source: "قواعد"
+        };
+    }
+
+    const longVowels = new Set(["ا", "و", "ی", "ے"]);
+    let chars = Array.from(normalized);
+    let code = "";
+    let syllables = [];
+    let idx = 0;
+
+    while (idx < chars.length) {
+        let ch = chars[idx];
+        let next = chars[idx + 1] || "";
+        let next2 = chars[idx + 2] || "";
+
+        if (ch === "ء") {
+            code += "-";
+            syllables.push(ch);
+            idx += 1;
+            continue;
+        }
+
+        if (idx === 0 && (next === "و" || next === "ی") && next2 === "ا") {
+            let diacritic = next === "و" ? "\u064F" : "\u0650";
+            code += "-";
+            syllables.push(ch + diacritic + "ا");
+            idx += 3;
+            continue;
+        }
+
+        if (longVowels.has(next)) {
+            let syl = ch + next;
+            if (idx + 2 === chars.length && next === "ی" && nextWord && chars.length >= 5) {
+                code += "-";
+                syllables.push(ch + "\u064E");
+                idx += 2;
+                continue;
+            }
+            code += "=";
+            idx += 2;
+            if (idx === chars.length - 1 && !longVowels.has(chars[idx])) {
+                if (nextWord && chars.length >= 5) {
+                    syllables.push(syl);
+                    code += "-";
+                    syllables.push(chars[idx] + "\u064E");
+                    idx += 1;
+                    continue;
+                } else {
+                    syl += chars[idx];
+                    idx += 1;
+                }
+            }
+            syllables.push(syl);
+        } else if (next && !longVowels.has(next) && (!next2 || !longVowels.has(next2))) {
+            code += "=";
+            syllables.push(ch + "\u0650" + next);
+            idx += 2;
+        } else {
+            code += "-";
+            syllables.push(ch + "\u064E");
+            idx += 1;
+        }
+    }
+
+    if (!code) {
+        code = "-";
+        syllables = [clean];
+    }
+    let hijaLabels = code.split("").map(c => c === "=" ? "بلند (=)" : "کوتاہ (-)").join(" + ");
+    return {
+        word: clean,
+        code: code,
+        syllables: syllables,
+        hijaText: hijaLabels,
+        usoolText: decomposeIntoUsool(code),
+        source: "عروضی قوائد"
+    };
+}
+
+function patternDistance(a, b) {
+    let m = a.length, n = b.length;
+    let dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            let cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+    }
+    return dp[m][n];
+}
+
+function matchBestBahr(lineCode) {
+    let cleanLine = lineCode.replace(/[^=-]/g, "");
+    if (!cleanLine || bahrsData.length === 0) return null;
+
+    let best = null;
+    let bestScore = Infinity;
+
+    bahrsData.forEach(b => {
+        let bahrClean = (b.pattern || "").replace(/[^=-]/g, "");
+        if (!bahrClean) return;
+        let dist = patternDistance(cleanLine, bahrClean);
+        if (dist < bestScore) {
+            bestScore = dist;
+            best = { bahr: b, cleanPattern: bahrClean, distance: dist };
+        }
+    });
+    return best;
+}
+
+function buildAroozTableResult(line, analyzedWords, combinedCode, matchResult, lineIdx) {
+    let b = matchResult ? matchResult.bahr : {
+        name: "ناپجاریں دریاب",
+        arkan: "—",
+        arkanHija: "",
+        pattern: combinedCode
+    };
+    let dist = matchResult ? matchResult.distance : 0;
+    let maxLen = Math.max(combinedCode.length, (b.pattern || "").replace(/[^=-]/g, "").length, 1);
+    let rawScore = Math.max(1, Math.round(10 * (1 - dist / maxLen)));
+    let fluencyScore = dist === 0 ? 10 : rawScore;
+    let lPrefix = `line_${lineIdx || 0}`;
+
+    function applyTaqtiOverride(key, defText, defBg, defColor) {
+        let ov = savedTaqtiOverrides[key];
+        return {
+            text: ov && ov.text !== undefined ? ov.text : defText,
+            bg: ov && ov.bg ? ov.bg : defBg,
+            color: ov && ov.color ? ov.color : defColor
+        };
+    }
+
+    let scoreLblOv = applyTaqtiOverride(`${lPrefix}_score_lbl`, "روانی\nسکور:", "#ffffff", "#444444");
+    let scoreValOv = applyTaqtiOverride(`${lPrefix}_score_val`, String(fluencyScore), "#ffffff", "#222222");
+    let bahrNameOv = applyTaqtiOverride(`${lPrefix}_bahr_name`, b.name, "#d6d6d6", "#0077cc");
+    let bahrArkanOv = applyTaqtiOverride(`${lPrefix}_bahr_arkan`, b.arkan, "#efefef", "#222222");
+
+    let wordCellsHtml = analyzedWords.map((a, wIdx) => {
+        let wKey = `${lPrefix}_w_${wIdx}_${a.word}`;
+        let wOv = applyTaqtiOverride(wKey, a.word, "#ffffff", "#222222");
+        return `<td class="taqti-editable-cell" data-taqti-key="${wKey}" data-word-name="${a.word}" data-field-type="word" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:8px 6px; text-align:center; background:${wOv.bg}; font-size:15px; font-weight:bold; color:${wOv.color};">${wOv.text}</td>`;
+    }).join("");
+
+    let codeCellsHtml = analyzedWords.map((a, wIdx) => {
+        let cKey = `${lPrefix}_c_${wIdx}_${a.word}`;
+        let cOv = applyTaqtiOverride(cKey, a.code, "#fafafa", "#333333");
+        return `<td class="taqti-editable-cell" data-taqti-key="${cKey}" data-word-name="${a.word}" data-field-type="code" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:8px 6px; text-align:center; background:${cOv.bg}; font-size:14px; font-weight:bold; color:${cOv.color}; letter-spacing:1px; direction:ltr;">${cOv.text}</td>`;
+    }).join("");
+
+    let arkanWords = (b.arkan || "").trim().split(/\s+/).filter(Boolean);
+    let arkanHijaParts = (b.arkanHija || "").trim().split("|").map(s => s.trim());
+    let bahrParts = (b.pattern || "").trim().split(/\s+/).filter(Boolean);
+    let allSyls = analyzedWords.flatMap(a => {
+        if (a.fromDict && Array.isArray(a.syllables) && a.syllables.length > 0) {
+            return a.syllables;
+        }
+        return syncWordSyllablesWithCode(a.word, a.code, a.syllables);
+    });
+    let rawLine = combinedCode.replace(/[^=-]/g, "");
+    let cursor = 0;
+
+    const ruknColors = ["#007bff", "#e91e63", "#7b1fa2", "#00897b", "#e65100", "#283593"];
+    let ruknHeaderCells = "";
+    let ruknSliceCells = "";
+
+    bahrParts.forEach((part, i) => {
+        let cleanPart = part.replace(/[^=-]/g, "");
+        let len = cleanPart.length;
+        let ruknName = arkanWords[i] || `رکن ${i + 1}`;
+        let ruknHija = arkanHijaParts[i] ? ` (${arkanHijaParts[i]})` : "";
+        let sliceSyls = allSyls.slice(cursor, cursor + len);
+        let sliceCode = rawLine.slice(cursor, cursor + len);
+        cursor += len;
+
+        let colColor = ruknColors[i % ruknColors.length];
+        let sylDisplay = sliceSyls.length > 0 ? sliceSyls.join(" ") : (sliceCode || "—");
+
+        let rHdrKey = `${lPrefix}_rh_${i}`;
+        let rSlcKey = `${lPrefix}_rs_${i}`;
+        let rhOv = applyTaqtiOverride(rHdrKey, ruknName + ruknHija, "#ffffff", "#222222");
+        let rsOv = applyTaqtiOverride(rSlcKey, sylDisplay, "#ffffff", colColor);
+
+        ruknHeaderCells += `<td class="taqti-editable-cell" data-taqti-key="${rHdrKey}" data-field-type="rukn" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:7px 6px; text-align:center; background:${rhOv.bg}; font-size:14px; font-weight:bold; color:${rhOv.color};">${rhOv.text}</td>`;
+        ruknSliceCells += `<td class="taqti-editable-cell" data-taqti-key="${rSlcKey}" data-field-type="syllable" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:8px 6px; text-align:center; background:${rsOv.bg}; font-size:14px; font-weight:bold; color:${rsOv.color};">${rsOv.text}</td>`;
+    });
+
+    if (cursor < rawLine.length) {
+        let extraSyls = allSyls.slice(cursor).join(" ") || rawLine.slice(cursor);
+        let exHdrKey = `${lPrefix}_ex_h`;
+        let exSlcKey = `${lPrefix}_ex_s`;
+        let exhOv = applyTaqtiOverride(exHdrKey, "زائد", "#ffebee", "#c62828");
+        let exsOv = applyTaqtiOverride(exSlcKey, extraSyls, "#ffebee", "#c62828");
+        ruknHeaderCells += `<td class="taqti-editable-cell" data-taqti-key="${exHdrKey}" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:7px 6px; text-align:center; background:${exhOv.bg}; font-size:13px; font-weight:bold; color:${exhOv.color};">${exhOv.text}</td>`;
+        ruknSliceCells += `<td class="taqti-editable-cell" data-taqti-key="${exSlcKey}" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:8px 6px; text-align:center; background:${exsOv.bg}; font-size:13px; font-weight:bold; color:${exsOv.color};">${exsOv.text}</td>`;
+    }
+
+    return `
+    <div style="margin-bottom:18px; direction:rtl; font-family:inherit;">
+        <div style="display:flex; justify-content:flex-start; margin-bottom:0;">
+            <table style="border-collapse:collapse; background:#ffffff; border:1px solid #dcdcdc; text-align:center; min-width:110px;">
+                <tr>
+                    <td class="taqti-editable-cell" data-taqti-key="${lPrefix}_score_lbl" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:6px 10px; font-size:12px; color:${scoreLblOv.color}; background:${scoreLblOv.bg}; line-height:1.5; white-space:pre-line;">${scoreLblOv.text}</td>
+                    <td class="taqti-editable-cell" data-taqti-key="${lPrefix}_score_val" onclick="handleEditableClick(event, this)" style="border:1px solid #dcdcdc; padding:6px 14px; font-size:15px; font-weight:bold; color:${scoreValOv.color}; background:${scoreValOv.bg};">${scoreValOv.text}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="taqti-editable-cell" data-taqti-key="${lPrefix}_bahr_name" onclick="handleEditableClick(event, this)" style="background:${bahrNameOv.bg}; border:1px solid #c5c5c5; padding:8px 12px; text-align:center; font-size:15px; font-weight:bold; color:${bahrNameOv.color};">${bahrNameOv.text}</div>
+        <div class="taqti-editable-cell" data-taqti-key="${lPrefix}_bahr_arkan" onclick="handleEditableClick(event, this)" style="background:${bahrArkanOv.bg}; border:1px solid #dcdcdc; border-top:none; padding:7px 12px; text-align:center; font-size:14px; font-weight:bold; color:${bahrArkanOv.color};">${bahrArkanOv.text}</div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+                <tr>${wordCellsHtml}</tr>
+                <tr>${codeCellsHtml}</tr>
+            </table>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+                <tr>${ruknHeaderCells}</tr>
+                <tr>${ruknSliceCells}</tr>
+            </table>
+        </div>
+    </div>`;
+}
+
+function check() {
+    let poetryEl = document.getElementById("poetry");
+    let resDiv = document.getElementById("result");
+    if (!poetryEl || !resDiv) return;
+    let txt = poetryEl.value.trim();
+    if (!txt) {
+        showToast("شئیر یا گال نبشتہ کن!");
+        return;
+    }
+
+    // ہر رند ءَ تقطیع کنگ ءِ وھد ءَ تازہ تریں لبز بلد لوڈ کن تاکہ نوکیں محفوظ کُتگیں گال ھما دم ءَ کارمرز بہ بنت
+    labzDictionary = Object.assign({}, defaultLabzDictionary, JSON.parse(localStorage.getItem("balochi_labz_dict_v3") || "{}"));
+    savedTaqtiOverrides = JSON.parse(localStorage.getItem("balochi_taqti_overrides_v1") || "{}");
+
+    let lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let output = `<div style="background:#f5f5f5; border:1px solid #ddd; padding:10px; border-radius:6px; direction:rtl;">`;
+
+    lines.forEach((line, lIdx) => {
+        let words = line.split(/\s+/).filter(Boolean);
+        let analyzedWords = words.map((w, i) => analyzeProsodicWord(w, words[i + 1] || "", false)).filter(a => a.word !== "");
+        let combinedCode = analyzedWords.map(a => a.code).join("");
+        let matchResult = matchBestBahr(combinedCode);
+
+        output += buildAroozTableResult(line, analyzedWords, combinedCode, matchResult, lIdx);
+    });
+
+    output += `</div>`;
+    resDiv.innerHTML = output;
+    resDiv.style.display = "block";
+    resDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addNewLabzEntry() {
+    let w = document.getElementById("new-labz-word").value.trim();
+    let sylInput = document.getElementById("new-labz-syllables").value.trim();
+    let h = document.getElementById("new-labz-hija").value.trim();
+    let u = document.getElementById("new-labz-usool").value.trim();
+    let m = document.getElementById("new-labz-meaning").value.trim();
+    if (!w || (!h && !sylInput)) {
+        showToast("گال ءُ آئی ءِ ہجا یا ہجائے کوتاہ و بلند نبشتہ کن!");
+        return;
+    }
+    let cleanWord = w.replace(/[،۔؟!؛:"'()]/g, "").trim();
+    let parsedSyls = sylInput ? sylInput.split(/[\s\-|+،]+/).filter(Boolean) : [];
+    let extractedCode = h.replace(/[^=-]/g, "");
+    if (!extractedCode) {
+        extractedCode = analyzeProsodicWord(cleanWord, "", true).code;
+    }
+    let finalSyls = parsedSyls.length > 0 ? parsedSyls : syncWordSyllablesWithCode(cleanWord, extractedCode, []);
+    let entryObj = {
+        code: extractedCode,
+        syllables: finalSyls,
+        hija: h || (finalSyls.join(" - ") + " (" + extractedCode + ")"),
+        usool: u || decomposeIntoUsool(extractedCode),
+        meaning: m || "بلوچی گال"
+    };
+
+    let normWord = normalizeLookupWord(cleanWord);
+    // اگر پرانیں شکل ءِ گال لغات ءَ ھست گڑا آئی ءَ ھم اپڈیٹ کن
+    for (let k in labzDictionary) {
+        if (normalizeLookupWord(k) === normWord) {
+            labzDictionary[k] = entryObj;
+        }
+    }
+    labzDictionary[cleanWord] = entryObj;
+    if (normWord && normWord !== cleanWord) {
+        labzDictionary[normWord] = entryObj;
+    }
+    saveLabzDictionary();
+
+    // پرانیں تقطیع اوور رائیڈز صاف کنگ تاکہ نوکیں تقطیع زاھر بہ بیت
+    savedTaqtiOverrides = {};
+    saveTaqtiOverrides();
+
+    document.getElementById("new-labz-word").value = "";
+    document.getElementById("new-labz-syllables").value = "";
+    document.getElementById("new-labz-hija").value = "";
+    document.getElementById("new-labz-usool").value = "";
+    document.getElementById("new-labz-meaning").value = "";
+    showToast("گال گوں ہجا ءُ وزن ءَ لبز بلد ءَ محفوظ بوت!");
+}
+
+function searchLabz() {
+    let q = document.getElementById("labz-input").value.trim();
+    let resDiv = document.getElementById("labz-result");
+    if (!q) {
+        showToast("گال (لفظ) نبشتہ کن!");
+        return;
+    }
+    let found = findLabzEntry(q);
+    if (found) {
+        let entry = found.entry;
+        let sylDisplay = Array.isArray(entry.syllables) && entry.syllables.length > 0 ? entry.syllables.join(" | ") : q;
+        resDiv.innerHTML = `<div style="direction:rtl; text-align:right; line-height:1.9;">
+            <div><strong>گال:</strong> <span style="color:#0088cc; font-weight:bold;">${q}</span> <span style="font-size:11px; color:#28a745;">(لبز بلد ءَ محفوظ)</span></div>
+            <div><strong>گالانی ہجا / ٹکر:</strong> <span style="color:#00695c; font-weight:bold;">${sylDisplay}</span></div>
+            <div><strong>ہجائے کوتاہ و بلند:</strong> <span style="direction:rtl; unicode-bidi:embed; font-weight:bold; color:#d9534f;">${entry.code}</span> (${entry.hija})</div>
+            <div><strong>سبب ءُ وتد:</strong> <span style="color:#5e35b1; font-weight:bold;">${entry.usool}</span></div>
+            <div style="color:#555;"><strong>معنیٰ:</strong> ${entry.meaning}</div>
+        </div>`;
+    } else {
+        let analyzed = analyzeProsodicWord(q);
+        resDiv.innerHTML = `<div style="direction:rtl; text-align:right; line-height:1.9;">
+            <div><strong>گال:</strong> <span style="color:#0088cc; font-weight:bold;">${q}</span> <span style="font-size:11px; color:#ff9800;">(عروضی قوائد ءِ بنیاد ءَ)</span></div>
+            <div><strong>گالانی ہجا / ٹکر:</strong> <span style="color:#00695c; font-weight:bold;">${analyzed.syllables.join(" | ")}</span></div>
+            <div><strong>ہجائے کوتاہ و بلند:</strong> <span style="direction:rtl; unicode-bidi:embed; font-weight:bold; color:#d9534f;">${analyzed.code}</span> (${analyzed.hijaText})</div>
+            <div><strong>سبب ءُ وتد:</strong> <span style="color:#5e35b1; font-weight:bold;">${analyzed.usoolText}</span></div>
+            <div style="color:#777; font-size:12px;">(ایڈمین موڑ ءَ اے گال ءِ مستقل ہجا ءُ معنیٰ مان کنگ بیت)</div>
+        </div>`;
+    }
+    resDiv.style.display = "block";
+}
+
+function addNewHomeCard() {
+    let t = document.getElementById("new-card-title").value.trim();
+    let d = document.getElementById("new-card-desc").value.trim();
+    if (!t) { showToast("عنوان نبشتہ کن!"); return; }
+    let wrap = document.getElementById("cards-wrapper");
+    let div = document.createElement("div");
+    div.className = "card";
+    div.setAttribute("data-card-type", "taqti");
+    div.onclick = function(e) { handleCardMainClick(e, this, "taqti"); };
+    div.innerHTML = `<button type="button" class="del-card-btn admin-only-btn" onclick="event.stopPropagation(); removeCard(this);">هٹائیں</button>
+        <div class="card-header admin-bar" onclick="handleCardBarClick(event, this)"><h3 class="editable-text" onclick="handleCardTextClick(event, this)">${t}</h3></div>
+        <div class="card-body editable-text" onclick="handleCardTextClick(event, this)">${d}</div>`;
+    wrap.appendChild(div);
+    assignAutoKeys();
+    document.getElementById("new-card-title").value = "";
+    document.getElementById("new-card-desc").value = "";
+    showToast("کارڈ جوڑ بوت!");
+}
+
+function removeCard(btn) { btn.closest(".card").remove(); showToast("کارڈ ہٹا دیگ بوت!"); }
+
+function exportDataBackup() {
+    let payload = {
+        bahrsData,
+        labzDictionary,
+        savedCustomTexts,
+        savedCustomStyles,
+        savedCustomPlaceholders,
+        savedTaqtiOverrides
+    };
+    let blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    let url = URL.createObjectURL(blob);
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "balochi_daryab_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("JSON بیک اپ ڈاؤن لوڈ بوت!");
+}
+
+function downloadUpdatedCodeFile() {
+    let docClone = document.documentElement.cloneNode(true);
+    let injector = docClone.querySelector("#embedded-state-injector");
+    if (injector) {
+        let stateObj = {
+            bahrsData,
+            labzDictionary,
+            savedCustomTexts,
+            savedCustomStyles,
+            savedCustomPlaceholders,
+            savedTaqtiOverrides
+        };
+        injector.textContent = "window.__EMBEDDED_STATE__ = " + JSON.stringify(stateObj) + ";";
+    }
+    let htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
+    let blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    let url = URL.createObjectURL(blob);
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "balochi_daryab_updated.html";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("تبدیلیاں کوڈ ءِ اندر درج کنگ بوت اَنت ءُ HTML ڈاؤن لوڈ بیگ ءَ انت!");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    assignAutoKeys();
+    applySavedCustomizations();
+    document.querySelectorAll("#cards-wrapper .card").forEach(cardEl => {
+        cardEl.addEventListener("click", function(e) {
+            if (isAdmin) return;
+            if (e.target && e.target.closest(".del-card-btn")) return;
+            openCardByElement(this);
+        });
+    });
+    showHome();
+});
+</script>
+</body>
+</html>
